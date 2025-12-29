@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вопрос</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle, #1ee6d8, #003f3c);
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #003f3c;
+    }
+
+    h1 {
+        position: absolute;
+        top: 28%;
+        font-size: 36px;
+        transition: opacity 0.6s ease;
+    }
+
+    .hidden {
+        opacity: 0;
+    }
+
+    button {
+        padding: 16px 34px;
+        font-size: 18px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        position: absolute;
+        background: #1ee6d8;
+        color: #003f3c;
+        box-shadow: 0 0 20px rgba(30, 230, 216, 0.6);
+        transition: left 0.25s ease, top 0.25s ease, transform 0.15s ease;
+    }
+
+    button:active {
+        transform: scale(0.95);
+    }
+
+    #no {
+        left: 35%;
+        top: 55%;
+    }
+
+    #yes {
+        right: 35%;
+        top: 55%;
+    }
+</style>
+</head>
+<body>
+
+<h1 id="text">СУЛТАН ЛОХ?</h1>
+
+<button id="no">НЕТ</button>
+<button id="yes">ДА</button>
+
+<script>
+const noBtn = document.getElementById('no');
+const yesBtn = document.getElementById('yes');
+const text = document.getElementById('text');
+
+function teleportNo() {
+    const pad = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - pad;
+    const maxY = window.innerHeight - noBtn.offsetHeight - pad;
+
+    let x = Math.random() * maxX + pad;
+    let y = Math.random() * maxY + pad;
+
+    // проверка углов
+    const edge = 15;
+    const inCorner =
+        (x < edge || x > maxX - edge) &&
+        (y < edge || y > maxY - edge);
+
+    if (inCorner) {
+        x = window.innerWidth / 2 - noBtn.offsetWidth / 2;
+        y = window.innerHeight / 2 + 90;
+    }
+
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+}
+
+// ПК — приближение курсора
+document.addEventListener('mousemove', (e) => {
+    const rect = noBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+
+    if (dist < 110) teleportNo();
+});
+
+// Телефоны — попытка нажатия
+noBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    teleportNo();
+});
+
+// Кнопка ДА
+yesBtn.addEventListener('click', () => {
+    text.classList.add('hidden');
+    setTimeout(() => {
+        text.textContent = 'я так и знал';
+        text.classList.remove('hidden');
+    }, 600);
+});
+</script>
+
+</body>
+</html>
